@@ -11,6 +11,7 @@ import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.rendering.PDFRenderer;
 import java.awt.image.BufferedImage;
 import java.nio.file.*;
+import java.nio.file.ClosedWatchServiceException;
 import static java.nio.file.StandardWatchEventKinds.*;
 import java.util.concurrent.TimeUnit;
 
@@ -42,7 +43,7 @@ public class PdfTemplatePreviewer extends JFrame {
     private WatchService watchService;
     private Thread watchThread;
     private boolean autoReload = false;
-    private double zoomLevel = 2.0; // Start at 200% for narrow receipts
+    private double zoomLevel = 1.0; // Start at 100%
     private byte[] lastGeneratedPDF = null; // Store last PDF for zoom changes
 
     private static final int PREVIEW_WIDTH = 600;
@@ -220,24 +221,38 @@ public class PdfTemplatePreviewer extends JFrame {
     }
 
     private void startWatching() {
-        stopWatching(); // Stop any existing watch
+        // Stop any existing watch thread without touching autoReload flag
+        if (watchThread != null && watchThread.isAlive()) {
+            watchThread.interrupt();
+        }
+
+        // Create a fresh WatchService for this watch session
+        try {
+            if (watchService != null) {
+                watchService.close();
+            }
+            watchService = FileSystems.getDefault().newWatchService();
+        } catch (IOException e) {
+            e.printStackTrace();
+            return;
+        }
 
         watchThread = new Thread(() -> {
             try {
                 Path templateDir = templateFile.toPath().getParent();
-
-                WatchKey templateKey = templateDir.register(watchService, ENTRY_MODIFY);
-                WatchKey dataKey = null;
+                templateDir.register(watchService, ENTRY_MODIFY);
 
                 // Data file is optional
                 if (dataFile != null) {
                     Path dataDir = dataFile.toPath().getParent();
                     if (!templateDir.equals(dataDir)) {
-                        dataKey = dataDir.register(watchService, ENTRY_MODIFY);
+                        dataDir.register(watchService, ENTRY_MODIFY);
                     }
                 }
 
-                while (autoReload) {
+                System.out.println("Auto-reload: watching " + templateDir);
+
+                while (autoReload && !Thread.currentThread().isInterrupted()) {
                     WatchKey key = watchService.poll(1, TimeUnit.SECONDS);
                     if (key != null) {
                         for (WatchEvent<?> event : key.pollEvents()) {
@@ -262,9 +277,12 @@ public class PdfTemplatePreviewer extends JFrame {
                         key.reset();
                     }
                 }
+            } catch (ClosedWatchServiceException e) {
+                // Expected when stopping
             } catch (Exception e) {
                 e.printStackTrace();
             }
+            System.out.println("Auto-reload: watch thread stopped");
         });
 
         watchThread.setDaemon(true);
@@ -273,6 +291,13 @@ public class PdfTemplatePreviewer extends JFrame {
 
     private void stopWatching() {
         autoReload = false;
+        try {
+            if (watchService != null) {
+                watchService.close(); // This unblocks poll()
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         if (watchThread != null && watchThread.isAlive()) {
             watchThread.interrupt();
         }
@@ -409,7 +434,7 @@ public class PdfTemplatePreviewer extends JFrame {
     }
 
     private void resetZoom() {
-        zoomLevel = 2.0; // Reset to 200% (good for narrow receipts)
+        zoomLevel = 1.0; // Reset to 100%
         zoomResetButton.setText(formatZoom(zoomLevel));
 
         // Re-render existing PDF with reset zoom (don't regenerate)

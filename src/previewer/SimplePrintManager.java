@@ -98,6 +98,9 @@ public class SimplePrintManager {
             g2d = new PdfGraphics2D(template, width, height);
             cb.addTemplate(template, 0, 0);
 
+            // Draw coordinate grid as background layer
+            drawCoordinateGrid();
+
             // Process metadata (static content)
             Element metadata = templateRoot.getChild("metadata");
             if (metadata != null) {
@@ -143,6 +146,67 @@ public class SimplePrintManager {
             e.printStackTrace();
             return null;
         }
+    }
+
+    /**
+     * Draws a coordinate grid with rulers every 50 units
+     * so the user can visually map row/col coordinates.
+     */
+    private void drawCoordinateGrid() {
+        // Save current state
+        Font savedFont = g2d.getFont();
+        Color savedColor = g2d.getColor();
+        Stroke savedStroke = g2d.getStroke();
+
+        int step = 20;
+        Color gridColor = new Color(210, 210, 210); // Pale grey for grid lines
+        Color labelColor = new Color(150, 150, 150); // Slightly darker for labels
+        Font labelFont = new Font("Arial", Font.PLAIN, 7);
+
+        g2d.setStroke(new BasicStroke(0.3f));
+        g2d.setFont(labelFont);
+
+        int w = (int) width;
+        int h = (int) height;
+
+        FontMetrics fm = g2d.getFontMetrics(labelFont);
+
+        // Draw vertical grid lines with top and bottom ruler labels
+        for (int x = 0; x <= w; x += step) {
+            // Grid line
+            g2d.setColor(gridColor);
+            g2d.drawLine(x, 0, x, h);
+
+            g2d.setColor(labelColor);
+            // Label at top
+            g2d.drawString(String.valueOf(x), x + 2, 8);
+            // Label at bottom (skip x=0 to avoid overlap)
+            if (x > 0) {
+                g2d.drawString(String.valueOf(x), x + 2, h - 2);
+            }
+        }
+
+        // Draw horizontal grid lines with left and right ruler labels
+        for (int y = 0; y <= h; y += step) {
+            // Grid line
+            g2d.setColor(gridColor);
+            g2d.drawLine(0, y, w, y);
+
+            g2d.setColor(labelColor);
+            // Label on left side
+            g2d.drawString(String.valueOf(y), 2, y - 2);
+            // Label on right side (skip y=0 to avoid overlap)
+            if (y > 0) {
+                String label = String.valueOf(y);
+                int labelWidth = fm.stringWidth(label);
+                g2d.drawString(label, w - labelWidth - 2, y - 2);
+            }
+        }
+
+        // Restore state
+        g2d.setFont(savedFont);
+        g2d.setColor(savedColor);
+        g2d.setStroke(savedStroke);
     }
 
     private void processMetadata(Element metadata) throws DataConversionException {
@@ -745,15 +809,15 @@ public class SimplePrintManager {
                     Element col = new Element("col");
 
                     if ("NUMERIC".equals(type)) {
-                        // Generate sample numeric data
-                        if (colNum == 0) {
-                            col.setText("100" + rowNum); // Quantity-like
+                        String mask = getStringAttribute(fieldTemplate, "mask", "");
+                        if (mask.contains(".")) {
+                            col.setText("000.00");
                         } else {
-                            col.setText(String.valueOf(1000 * rowNum + colNum * 100)); // Price-like
+                            col.setText("000");
                         }
                     } else {
                         // Generate sample string data
-                        col.setText("Sample " + rowNum + "-" + colNum);
+                        col.setText("[_]");
                     }
 
                     row.addContent(col);
@@ -773,9 +837,10 @@ public class SimplePrintManager {
                 String type = getStringAttribute(field, "type", "STRING");
 
                 if ("NUMERIC".equals(type)) {
-                    dataField.setText("0.00");
+                    String mask = getStringAttribute(field, "mask", "");
+                    dataField.setText(mask.contains(".") ? "000.00" : "000");
                 } else {
-                    dataField.setText("Sample Data");
+                    dataField.setText("[_]");
                 }
 
                 dataPkg.addContent(dataField);

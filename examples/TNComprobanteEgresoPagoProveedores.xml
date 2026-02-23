@@ -74,6 +74,9 @@
 
 		<line row="700" col="340" row2="700" col2="585" />
 		<line row="640" col="20" row2="640" col2="340" />
+		<field row="635" col="50" type="STRING">Cuenta</field>
+		<field row="635" col="160" type="STRING">Debe</field>
+		<field row="635" col="260" type="STRING">Haber</field>
 		<!-- <field row="705" col="370" type="STRING">PAGOS REALIZADOS</field> -->
 		<field row="720" col="350" type="STRING">Medio de Pago:</field>
 		<field row="735" col="350" type="STRING">Valor</field>
