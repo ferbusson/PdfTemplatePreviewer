@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data>
+    <package>
+        <subpackage>
+            <col>Producto A - Servicio de consultoría</col>
+            <col>10</col>
+            <col>50000.00</col>
+            <col>500000.00</col>
+        </subpackage>
+        <subpackage>
+            <col>Producto B - Licencia de software</col>
+            <col>5</col>
+            <col>120000.00</col>
+            <col>600000.00</col>
+        </subpackage>
+        <subpackage>
+            <col>Producto C - Soporte técnico</col>
+            <col>12</col>
+            <col>80000.00</col>
+            <col>960000.00</col>
+        </subpackage>
+    </package>
+</data>

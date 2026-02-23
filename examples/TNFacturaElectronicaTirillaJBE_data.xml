@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <!-- 0: Numero resolucion -->
+    <package>
+        <field>Res. No 18764034567890</field>
+    </package>
+
+    <!-- 1: Fecha resolucion -->
+    <package>
+        <field>del 2023-01-15</field>
+    </package>
+
+    <!-- 2: Rango numeracion -->
+    <package>
+        <field>Del FE-001 al FE-10000</field>
+    </package>
+
+    <!-- 3: Vigencia -->
+    <package>
+        <field>Vigencia hasta 2025-01-15</field>
+    </package>
+
+    <!-- 4: Prefijo -->
+    <package>
+        <field>FE-</field>
+    </package>
+
+    <!-- 5: vendedor -->
+    <package>
+        <field>María García</field>
+    </package>
+
+    <!-- 6: cajero -->
+    <package>
+        <field>Carlos Ruiz</field>
+    </package>
+
+    <!-- 7: Cliente data -->
+    <package>
+        <field>JUAN PÉREZ LÓPEZ</field>
+        <field>CC: 1234567890</field>
+        <field>Calle 45 #12-34</field>
+        <field>Tel: 310-555-1234</field>
+        <field>Bogotá, Colombia</field>
+    </package>
+
+    <!-- 8: Productos (subpackage) -->
+    <package>
+        <row>
+            <col>PROD001</col>
+            <col>ARROZ DIANA 500G</col>
+            <col>2</col>
+            <col>3500.00</col>
+            <col>5</col>
+            <col>0</col>
+            <col>7000.00</col>
+            <col>3500.00</col>
+            <col>PROD001</col>
+            <col>REF001</col>
+        </row>
+        <row>
+            <col>PROD002</col>
+            <col>ACEITE GIRASOL 1L</col>
+            <col>1</col>
+            <col>12000.00</col>
+            <col>19</col>
+            <col>0</col>
+            <col>12000.00</col>
+            <col>12000.00</col>
+            <col>PROD002</col>
+            <col>REF002</col>
+        </row>
+        <row>
+            <col>PROD003</col>
+            <col>LECHE ENTERA 1100ML</col>
+            <col>3</col>
+            <col>4200.00</col>
+            <col>0</col>
+            <col>0</col>
+            <col>12600.00</col>
+            <col>4200.00</col>
+            <col>PROD003</col>
+            <col>REF003</col>
+        </row>
+    </package>
+
+    <!-- 9: linea -->
+    <package></package>
+
+    <!-- 10: Descuento -->
+    <package>
+        <field>500.00</field>
+    </package>
+
+    <!-- 11: Subtotal -->
+    <package>
+        <field>31100.00</field>
+    </package>
+
+    <!-- 12: IVA -->
+    <package>
+        <field>2455.00</field>
+    </package>
+
+    <!-- 13: INC -->
+    <package>
+        <field>0.00</field>
+    </package>
+
+    <!-- 14: Neto a Pagar -->
+    <package>
+        <field>33055.00</field>
+    </package>
+
+    <!-- 15: linea -->
+    <package></package>
+
+    <!-- 16: FORMA DE PAGO titulo -->
+    <package></package>
+
+    <!-- 17: forma de pago credito -->
+    <package>
+        <field></field>
+    </package>
+
+    <!-- 18: forma de pago contado -->
+    <package>
+        <field>Contado</field>
+    </package>
+
+    <!-- 19: Anticipos -->
+    <package>
+        <field>0.00</field>
+    </package>
+
+    <!-- 20: Cheques -->
+    <package>
+        <field>0.00</field>
+    </package>
+
+    <!-- 21: Efectivo -->
+    <package>
+        <field>35000.00</field>
+    </package>
+
+    <!-- 22: Tarjetas -->
+    <package>
+        <field>0.00</field>
+    </package>
+
+    <!-- 23: Bonos -->
+    <package>
+        <field>0.00</field>
+    </package>
+
+    <!-- 24: Cambio -->
+    <package>
+        <field>1945.00</field>
+    </package>
+
+    <!-- 25: Crédito -->
+    <package>
+        <field>0.00</field>
+    </package>
+
+    <!-- 26: linea -->
+    <package></package>
+
+    <!-- 27: Titulo discriminacion -->
+    <package></package>
+
+    <!-- 28: Encabezado tarifas -->
+    <package></package>
+
+    <!-- 29: TARIFA EXCLUIDOS -->
+    <package></package>
+
+    <!-- 30: base excluidos -->
+    <package>
+        <field>12600.00</field>
+    </package>
+
+    <!-- 31: IVA EXCLUIDOS -->
+    <package></package>
+
+    <!-- 32: TARIFA EXENTOS -->
+    <package></package>
+
+    <!-- 33: base exentos -->
+    <package>
+        <field>0.00</field>
+    </package>
+
+    <!-- 34: tiva exentos -->
+    <package>
+        <field>0.00</field>
+    </package>
+
+    <!-- 35: titulo 5% -->
+    <package></package>
+
+    <!-- 36: base iva 5% -->
+    <package>
+        <field>7000.00</field>
+    </package>
+
+    <!-- 37: tiva 5% -->
+    <package>
+        <field>350.00</field>
+    </package>
+
+    <!-- 38: titulo 19% -->
+    <package></package>
+
+    <!-- 39: base iva 19% -->
+    <package>
+        <field>11000.00</field>
+    </package>
+
+    <!-- 40: tiva 19% -->
+    <package>
+        <field>2105.00</field>
+    </package>
+
+    <!-- 41: titulo verde -->
+    <package></package>
+
+    <!-- 42: valor verde -->
+    <package>
+        <field>100.00</field>
+    </package>
+
+    <!-- 43: linea -->
+    <package></package>
+
+    <!-- 44: Total Articulos -->
+    <package>
+        <field>6</field>
+    </package>
+
+    <!-- 45: Total Líneas -->
+    <package>
+        <field>3</field>
+    </package>
+
+    <!-- 46: linea -->
+    <package></package>
+
+    <!-- 47: Titulo info despacho -->
+    <package></package>
+
+    <!-- 48: DIR DESPACHO -->
+    <package>
+        <field>Entregar en: Calle 45 #12-34</field>
+    </package>
+
+    <!-- 49: TEL DESPACHO -->
+    <package>
+        <field>Contacto: 310-555-1234</field>
+    </package>
+
+    <!-- 50: linea -->
+    <package></package>
+
+    <!-- 51: letrero obs -->
+    <package></package>
+
+    <!-- 52: observaciones -->
+    <package>
+        <field>Cliente frecuente - Aplicar descuento por volumen en próxima compra</field>
+    </package>
+
+    <!-- 53: linea -->
+    <package></package>
+
+    <!-- 54: GRACIAS -->
+    <package></package>
+
+    <!-- 55: ICA -->
+    <package></package>
+
+    <!-- 56: cufe -->
+    <package>
+        <field>CUFE: 1a2b3c4d5e6f7g8h9i0j1k2l3m4n5o6p7q8r9s0t1u2v3w4x5y6z7a8b9c0d1e2f3g4h5i6j7k8l9</field>
+    </package>
+
+    <!-- 57: Fecha procesamiento -->
+    <package>
+        <field>2024-03-15 14:30:22</field>
+    </package>
+
+    <!-- 58: linea -->
+    <package></package>
+
+    <!-- 59: Footer info -->
+    <package></package>
+</root>

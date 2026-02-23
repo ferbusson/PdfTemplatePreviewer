@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template name="Simple Invoice">
+    <settings width="612" height="792"/>
+
+    <metadata>
+        <!-- Company Logo and Header -->
+        <rectangle row="50" col="50" width="512" height="100" color="200,200,200"/>
+        <field row="90" col="70" fontSize="24" fontName="Arial" fontStyle="1">Mi Empresa S.A.</field>
+        <field row="120" col="70" fontSize="10">NIT: 900.123.456-7</field>
+
+        <!-- Invoice Title -->
+        <field row="180" col="250" fontSize="16" fontStyle="1">FACTURA DE VENTA</field>
+
+        <!-- Date -->
+        <field row="210" col="70">Fecha:</field>
+        <date row="210" col="120" mask="dd/MM/yyyy"/>
+
+        <!-- Headers for table -->
+        <rectangle row="240" col="50" width="512" height="30" background="220,220,220"/>
+        <field row="260" col="60" fontSize="10" fontStyle="1">Descripción</field>
+        <field row="260" col="300" fontSize="10" fontStyle="1">Cantidad</field>
+        <field row="260" col="400" fontSize="10" fontStyle="1">Precio Unit.</field>
+        <field row="260" col="500" fontSize="10" fontStyle="1">Total</field>
+
+        <!-- Table border lines -->
+        <line row="240" col="50" row2="240" col2="562"/>
+        <line row="270" col="50" row2="270" col2="562"/>
+        <line row="50" col="50" row2="270" col2="50"/>
+        <line row="50" col="562" row2="270" col2="562"/>
+    </metadata>
+
+    <package validate="true">
+        <subpackage rowInit="290" rowAcum="20" maxRowsAcum="30">
+            <field col="60" type="STRING"/>
+            <field col="320" type="NUMERIC" mask="#,##0"/>
+            <field col="450" type="NUMERIC" mask="#,##0.00"/>
+            <field col="540" type="NUMERIC" mask="#,##0.00"/>
+        </subpackage>
+    </package>
+
+    <endofpage>
+        <!-- Footer -->
+        <line row="700" col="50" row2="700" col2="562"/>
+        <field row="720" col="70" fontSize="9">Gracias por su compra</field>
+        <pagenumber row="720" col="480" fontSize="9"/>
+    </endofpage>
+</template>
